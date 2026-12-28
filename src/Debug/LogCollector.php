@@ -50,7 +50,7 @@ class LogCollector extends Collector
         if (!isset($this->logger)) {
             return '<p>A Logger instance has not been set on this collector.</p>';
         }
-        \ob_start(); ?>
+        $this->obStart(); ?>
         <p><strong>Logger:</strong> <?= $this->logger::class ?></p>
         <?php
         $destination = $this->logger->getDestination();
@@ -86,7 +86,7 @@ class LogCollector extends Collector
             </tbody>
         </table>
         <?php
-        return \ob_get_clean(); // @phpstan-ignore-line
+        return $this->obGetClean();
     }
 
     protected function renderLogs() : string
@@ -95,7 +95,7 @@ class LogCollector extends Collector
             return '<p>No log has been set.</p>';
         }
         $count = \count($this->getData());
-        \ob_start(); ?>
+        $this->obStart(); ?>
         <p><?= $count ?> log<?= $count === 1 ? ' has' : 's have' ?> been set.</p>
         <table>
             <thead>
@@ -131,6 +131,6 @@ class LogCollector extends Collector
             </tbody>
         </table>
         <?php
-        return \ob_get_clean(); // @phpstan-ignore-line
+        return $this->obGetClean();
     }
 }
